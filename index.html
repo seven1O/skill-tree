@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b0a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SKILL TREE">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SKILL TREE</title>
+<style>
+:root{--bg:#080b0a;--panel:#121916;--panel2:#18221d;--line:#28372f;--green:#25c46a;--green2:#137c45;--gold:#c5a45b;--text:#f0f5f1;--muted:#9aa9a0;--red:#d66b6b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#183326 0%,var(--bg) 48%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:92px}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:680px;margin:auto;padding:env(safe-area-inset-top) 16px 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 2px 16px}.brand{font-size:13px;letter-spacing:3px;font-weight:900;color:#d7e6dc}.brand span{color:var(--green)}.header-level{font-size:12px;color:var(--gold);border:1px solid #66532d;padding:7px 10px;border-radius:20px}
+.page{display:none}.page.active{display:block}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:800;text-transform:uppercase}.title{font-size:27px;font-weight:850;margin:6px 0 16px;letter-spacing:-.6px}
+.card{background:linear-gradient(145deg,#17221c,#101612);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:13px;box-shadow:0 8px 24px #0003}
+.hero{display:flex;gap:14px;align-items:center}.avatar{width:68px;height:68px;border-radius:18px;background:linear-gradient(145deg,#234b35,#101b14);display:grid;place-items:center;font-size:34px;border:1px solid #477a58;flex-shrink:0}.hero h2{font-size:19px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px}.levelrow{display:flex;justify-content:space-between;margin:16px 0 7px;font-size:12px}.bar{height:9px;background:#27332c;border-radius:20px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#138044,#35e080);border-radius:20px;transition:width .2s}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:#0c120f;border:1px solid #24332a;border-radius:13px;padding:12px}.stat b{display:block;font-size:21px;color:var(--green)}.stat span{font-size:10px;color:var(--muted)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px}.sectionhead h3{font-size:15px;margin:0}.small{font-size:11px;color:var(--muted)}
+.btn{border:1px solid #326c49;background:#153522;color:#e9fff0;padding:11px 14px;border-radius:12px;font-weight:750;font-size:12px}.btn.primary{background:linear-gradient(135deg,#1c9b54,#126638);border:0}.btn.ghost{background:#111914;border-color:var(--line);color:#cbd8cf}.btn.danger{border-color:#663838;background:#291717;color:#ffcaca}.btn:disabled{opacity:.35;cursor:not-allowed}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.quest{display:flex;align-items:center;gap:11px}.qicon{width:38px;height:38px;border-radius:12px;background:#203328;display:grid;place-items:center;font-size:19px}.quest strong{display:block;font-size:13px}.quest small{color:var(--muted);font-size:10px}.xp{font-size:12px;color:var(--gold);font-weight:800;white-space:nowrap}
+.treegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tree{border:1px solid var(--line);border-radius:15px;padding:14px;background:#111914;min-height:118px}.tree.locked{opacity:.48;filter:saturate(.4)}.tree .ico{font-size:24px}.tree h4{margin:8px 0 3px;font-size:13px}.tree p{font-size:10px;color:var(--muted);margin:0 0 9px}.pill{font-size:9px;color:var(--green);background:#163222;padding:5px 7px;border-radius:20px;display:inline-block}.pill.lock{color:#d3b66e;background:#302817}
+.field{display:block;width:100%;background:#0b110d;color:var(--text);border:1px solid #314238;border-radius:11px;padding:12px;margin:6px 0 12px;outline:none}.field:focus{border-color:var(--green)}label{font-size:11px;color:#b7c5bc;font-weight:700}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mission{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 0;border-bottom:1px solid #243129}.mission:last-child{border:0}.mission.done{opacity:.45}.mission.done strong{text-decoration:line-through}.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:12px}
+nav{position:fixed;z-index:5;bottom:0;left:0;right:0;padding:9px 10px calc(9px + env(safe-area-inset-bottom));background:#090e0bf2;backdrop-filter:blur(18px);border-top:1px solid #26342c;display:flex;justify-content:center}
+.navinner{width:100%;max-width:680px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.navbtn{border:0;background:none;color:#829188;padding:7px 2px;border-radius:10px;font-size:9px}.navbtn span{display:block;font-size:19px;margin-bottom:3px}.navbtn.active{color:var(--green);background:#14251a}
+.modalback{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:flex-end;justify-content:center;padding:12px}.modalback.show{display:flex}.modal{width:100%;max-width:620px;max-height:88vh;overflow:auto;background:#111914;border:1px solid #35483b;border-radius:20px;padding:18px}.modal h3{margin:0 0 16px}.close{float:right;background:none;color:#b9c8bf;border:0;font-size:22px}
+footer{text-align:center;color:#64736a;font-size:10px;padding:15px}
+@media(min-width:600px){.treegrid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">SKILL <span>TREE</span></div><div class="header-level" id="headerLevel">NIVEL 1</div></header>
+<section id="home" class="page active">
+<div class="eyebrow">Tu aventura comienza</div><div class="title">Panel del personaje</div>
+<div class="card">
+ <div class="hero"><div class="avatar" id="avatarView">🛡️</div><div><h2 id="nameView">Aventurero</h2><div class="sub" id="classView">Guerrero · Nivel 1</div><div class="sub" id="totalXpView">0 XP acumulados</div></div></div>
+ <div class="levelrow"><b id="levelLabel">Nivel 1</b><span id="xpLabel">0 / 100 XP</span></div><div class="bar"><div class="fill" id="levelBar" style="width:0%"></div></div>
+</div>
+<div class="stats"><div class="stat"><b id="questCount">0</b><span>MISIONES HOY</span></div><div class="stat"><b id="doneCount">0</b><span>COMPLETADAS</span></div><div class="stat"><b id="treeCount">1/7</b><span>ÁRBOLES ABIERTOS</span></div></div>
+<div class="sectionhead"><h3>Misiones de hoy</h3><button class="btn ghost" onclick="showPage('missions')">Ver todas</button></div>
+<div class="card" id="homeMissions"></div>
+<div class="sectionhead"><h3>Tu progreso</h3><span class="small">Por habilidad</span></div><div class="card" id="homeSkills"></div>
+</section>
+<section id="skills" class="page">
+<div class="eyebrow">Tu camino de crecimiento</div><div class="title">Árboles de habilidades</div>
+<p class="sub">Los caminos se abren conforme subes de nivel. Cada árbol tiene su propia experiencia.</p>
+<div class="treegrid" id="treeGrid"></div>
+</section>
+<section id="missions" class="page">
+<div class="eyebrow">Forja tu progreso</div><div class="title">Libro de misiones</div>
+<div class="row" style="margin-bottom:12px"><span class="small">Completa misiones para ganar XP real.</span><button class="btn primary" onclick="openMissionForm()">＋ Nueva misión</button></div>
+<div class="card" id="missionList"></div>
+</section>
+<section id="achievements" class="page">
+<div class="eyebrow">Trofeos y recompensas</div><div class="title">Logros</div><div class="card" id="achievementList"></div>
+</section>
+<section id="profile" class="page">
+<div class="eyebrow">Identidad del jugador</div><div class="title">Perfil y ajustes</div>
+<div class="card">
+<label>Nombre del personaje</label><input id="nameInput" class="field" maxlength="22" placeholder="Tu nombre">
+<label>Clase</label><select id="classInput" class="field"><option>Guerrero</option><option>Mago</option><option>Pícaro</option><option>Explorador</option><option>Alquimista</option><option>Paladín</option></select>
+<label>Avatar</label><select id="avatarInput" class="field"><option>🛡️</option><option>⚔️</option><option>🧙</option><option>🧝</option><option>🧛</option><option>🧟</option><option>🦊</option><option>🐺</option><option>🐉</option></select>
+<button class="btn primary" onclick="saveProfile()">Guardar personaje</button>
+</div>
+<div class="card"><h3 style="margin-top:0">Datos y respaldo</h3><p class="sub">Exporta una copia de tu progreso para conservarla fuera del navegador.</p><div class="row"><button class="btn" onclick="exportData()">Exportar copia</button><label class="btn ghost">Importar copia<input type="file" accept="application/json" onchange="importData(event)" hidden></label></div><button class="btn danger" style="margin-top:12px" onclick="resetAll()">Reiniciar progreso</button></div>
+<div class="card"><h3 style="margin-top:0">Reglas del juego</h3><p class="sub">La XP se entrega al completar una misión. Las misiones únicas solo se completan una vez; las diarias y semanales se pueden repetir en un nuevo período. No hay XP por fallar o pulsar varias veces.</p></div>
+</section>
+<footer>SKILL TREE · Tu progreso depende de tus acciones.</footer>
+</div>
+<nav><div class="navinner">
+<button class="navbtn active" data-page="home" onclick="showPage('home')"><span>⌂</span>Inicio</button>
+<button class="navbtn" data-page="skills" onclick="showPage('skills')"><span>✧</span>Árboles</button>
+<button class="navbtn" data-page="missions" onclick="showPage('missions')"><span>⚔</span>Misiones</button>
+<button class="navbtn" data-page="achievements" onclick="showPage('achievements')"><span>♜</span>Logros</button>
+<button class="navbtn" data-page="profile" onclick="showPage('profile')"><span>♙</span>Perfil</button>
+</div></nav>
+<div class="modalback" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><button class="close" onclick="closeModal()">×</button><div id="modalContent"></div></div></div>
+<script>
+const TREE_DATA=[
+{id:'disciplina',name:'Disciplina',icon:'🛡️',desc:'Constancia y autocontrol',unlock:1},
+{id:'fisico',name:'Físico',icon:'⚔️',desc:'Fuerza y resistencia',unlock:2},
+{id:'inteligencia',name:'Inteligencia',icon:'📘',desc:'Estudio y aprendizaje',unlock:3},
+{id:'finanzas',name:'Finanzas',icon:'🪙',desc:'Ahorro y educación financiera',unlock:4},
+{id:'negocios',name:'Negocios',icon:'🏰',desc:'Ventas y emprendimiento',unlock:5},
+{id:'productividad',name:'Productividad',icon:'🗡️',desc:'Enfoque y ejecución',unlock:6},
+{id:'mentalidad',name:'Mentalidad',icon:'🔮',desc:'Autoconocimiento',unlock:7}
+];
+const SKILLS=[
+['disciplina','Ritual matutino','Completa una rutina al comenzar el día',30],
+['disciplina','Constancia','Completa 5 misiones de disciplina',100],
+['disciplina','Voluntad de acero','Completa 20 misiones de disciplina',250],
+['fisico','Primer entrenamiento','Registra tu primer entrenamiento',30],
+['fisico','Resistencia','Acumula 150 XP físicos',150],
+['inteligencia','Aprendiz','Completa una misión de aprendizaje',30],
+['finanzas','Primer tesoro','Completa una misión financiera',30],
+['negocios','Comerciante','Completa una misión de negocios',30],
+['productividad','Enfoque','Completa una misión de productividad',30],
+['mentalidad','Templanza','Completa una misión de mentalidad',30]
+];
+const DEFAULT={profile:{name:'Aventurero',klass:'Guerrero',avatar:'🛡️'},xp:0,skillXp:{disciplina:0,fisico:0,inteligencia:0,finanzas:0,negocios:0,productividad:0,mentalidad:0},missions:[],completions:{},unlockedSkills:[],createdAt:new Date().toISOString()};
+let data=load();
+function load(){try{return {...structuredClone(DEFAULT),...JSON.parse(localStorage.getItem('skillTreeSave')||'{}')};}catch(e){return structuredClone(DEFAULT)}}
+function save(){localStorage.setItem('skillTreeSave',JSON.stringify(data));render()}
+function levelFromXp(xp){let level=1,remaining=xp,need=100;while(remaining>=need){remaining-=need;level++;need=100+(level-1)*25;}return {level,progress:remaining,need}}
+function unlockedTree(t){return levelFromXp(data.xp).level>=t.unlock}
+function periodKey(m){let d=new Date();if(m.repeat==='daily')return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(m.repeat==='weekly'){let x=new Date(d);x.setDate(d.getDate()-((d.getDay()+6)%7));return x.getFullYear()+'-W'+Math.ceil((((x-new Date(x.getFullYear(),0,1))/86400000)+1)/7)}return 'once'}
+function completionId(m){return m.id+'_'+periodKey(m)}
+function isDone(m){return !!data.completions[completionId(m)]}
+function todayMissions(){return data.missions.filter(m=>m.repeat==='daily'||m.repeat==='weekly'||(m.repeat==='once'&&!data.completions[m.id+'_once']))}
+function finishMission(id){let m=data.missions.find(x=>x.id===id);if(!m||isDone(m))return;let key=completionId(m);data.completions[key]={at:new Date().toISOString(),xp:m.xp};data.xp+=m.xp;data.skillXp[m.tree]=(data.skillXp[m.tree]||0)+m.xp;save()}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===id));render()}
+function render(){
+ let lv=levelFromXp(data.xp);document.getElementById('headerLevel').textContent='NIVEL '+lv.level;
+ document.getElementById('nameView').textContent=data.profile.name;document.getElementById('classView').textContent=data.profile.klass+' · Nivel '+lv.level;document.getElementById('avatarView').textContent=data.profile.avatar;document.getElementById('totalXpView').textContent=data.xp+' XP acumulados';
+ document.getElementById('levelLabel').textContent='Nivel '+lv.level;document.getElementById('xpLabel').textContent=lv.progress+' / '+lv.need+' XP';document.getElementById('levelBar').style.width=(lv.progress/lv.need*100)+'%';
+ let todays=todayMissions(),done=todays.filter(isDone).length;document.getElementById('questCount').textContent=todays.length;document.getElementById('doneCount').textContent=done;document.getElementById('treeCount').textContent=TREE_DATA.filter(unlockedTree).length+'/7';
+ document.getElementById('homeMissions').innerHTML=todays.length?todays.slice(0,4).map(m=>missionHTML(m)).join(''):'<div class="empty">No tienes misiones activas.<br>Agrega tu primera misión.</div>';
+ document.getElementById('missionList').innerHTML=data.missions.length?data.missions.map(m=>missionHTML(m,true)).join(''):'<div class="empty">Todavía no tienes misiones.<br>Crea una para comenzar tu aventura.</div>';
+ document.getElementById('treeGrid').innerHTML=TREE_DATA.map(t=>{let open=unlockedTree(t);return `<div class="tree ${open?'':'locked'}"><div class="ico">${t.icon}</div><h4>${t.name}</h4><p>${t.desc}</p><span class="pill ${open?'':'lock'}">${open?'Disponible':'🔒 Se abre en nivel '+t.unlock}</span><p style="margin-top:9px">${open?(data.skillXp[t.id]||0)+' XP de habilidad':'Sigue ganando XP global'}</p>${open?`<button class="btn ghost" style="margin-top:5px;padding:7px 9px" onclick="openTree('${t.id}')">Ver habilidades</button>`:''}</div>`}).join('');
+ document.getElementById('homeSkills').innerHTML=TREE_DATA.filter(unlockedTree).map(t=>`<div style="margin:10px 0"><div class="row"><span style="font-size:12px">${t.icon} ${t.name}</span><span class="small">${data.skillXp[t.id]||0} XP</span></div><div class="bar" style="margin-top:6px"><div class="fill" style="width:${Math.min(100,(data.skillXp[t.id]||0)/300*100)}%"></div></div></div>`).join('');
+ let earned=data.unlockedSkills.length;document.getElementById('achievementList').innerHTML=`<div class="row"><div><b>Primeros pasos</b><div class="small">Completa tu primera misión</div></div><span>${data.xp>0?'🏅':'🔒'}</span></div><hr style="border-color:#26342c"><div class="row"><div><b>Aprendiz dedicado</b><div class="small">Alcanza 500 XP totales</div></div><span>${data.xp>=500?'🏅':'🔒'}</span></div><hr style="border-color:#26342c"><div class="row"><div><b>Maestro en progreso</b><div class="small">Alcanza nivel 5</div></div><span>${lv.level>=5?'🏅':'🔒'}</span></div><hr style="border-color:#26342c"><div class="row"><div><b>Explorador completo</b><div class="small">Desbloquea los siete árboles</div></div><span>${TREE_DATA.every(unlockedTree)?'🏅':'🔒'}</span></div>`;
+}
+
+function openTree(id){let t=TREE_DATA.find(x=>x.id===id);if(!t||!unlockedTree(t))return;let points=data.skillXp[id]||0;let skills=SKILLS.filter(x=>x[0]===id);let body=skills.length?skills.map(x=>{let unlocked=points>=x[3];return `<div class="mission"><div><strong>${x[1]}</strong><div class="small">${x[2]}</div></div><span class="pill ${unlocked?'':'lock'}">${unlocked?'Desbloqueada':x[3]+' XP'}</span></div>`}).join(''):'<div class="empty">Próximamente habrá habilidades para este árbol.</div>';document.getElementById('modalContent').innerHTML=`<div class="eyebrow">Árbol de habilidades</div><h3>${t.icon} ${t.name}</h3><p class="sub">Tienes ${points} XP en esta especialidad. Completa misiones relacionadas para desbloquear habilidades.</p>${body}`;document.getElementById('modalBack').classList.add('show')}
+function missionHTML(m,full=false){let done=isDone(m),tree=TREE_DATA.find(t=>t.id===m.tree);return `<div class="mission ${done?'done':''}"><div class="quest"><div class="qicon">${tree?.icon||'⚔️'}</div><div><strong>${esc(m.title)}</strong><small>${tree?.name||''} · ${m.repeat==='daily'?'Diaria':m.repeat==='weekly'?'Semanal':'Única'} · ${m.difficulty}</small></div></div><div style="text-align:right"><div class="xp">+${m.xp} XP</div><button class="btn ${done?'ghost':'primary'}" style="padding:7px 9px;margin-top:5px" ${done?'disabled':''} onclick="finishMission('${m.id}')">${done?'Hecha':'Completar'}</button>${full?`<button class="btn ghost" style="padding:7px 9px;margin-top:5px" onclick="deleteMission('${m.id}')">Eliminar</button>`:''}</div></div>`}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openMissionForm(){let options=TREE_DATA.filter(unlockedTree).map(t=>`<option value="${t.id}">${t.name}</option>`).join('');document.getElementById('modalContent').innerHTML=`<h3>Nueva misión</h3><label>Nombre</label><input id="mTitle" class="field" maxlength="50" placeholder="Ej. Leer 20 minutos"><div class="formgrid"><div><label>Habilidad</label><select id="mTree" class="field">${options}</select></div><div><label>Dificultad</label><select id="mDiff" class="field" onchange="setXp()"><option value="10">Fácil · 10 XP</option><option value="25" selected>Normal · 25 XP</option><option value="50">Difícil · 50 XP</option><option value="100">Épica · 100 XP</option></select></div></div><label>Frecuencia</label><select id="mRepeat" class="field"><option value="daily">Diaria</option><option value="weekly">Semanal</option><option value="once">Una sola vez</option></select><button class="btn primary" style="width:100%" onclick="createMission()">Crear misión</button>`;document.getElementById('modalBack').classList.add('show')}
+function setXp(){}
+function createMission(){let title=document.getElementById('mTitle').value.trim();if(!title){alert('Escribe un nombre para la misión.');return}let tree=document.getElementById('mTree').value;if(!unlockedTree(TREE_DATA.find(t=>t.id===tree))){alert('Ese árbol todavía está bloqueado.');return}data.missions.push({id:'m'+Date.now(),title,tree,xp:Number(document.getElementById('mDiff').value),difficulty:document.getElementById('mDiff').selectedOptions[0].text.split(' ·')[0],repeat:document.getElementById('mRepeat').value});closeModal();save()}
+function deleteMission(id){if(!confirm('¿Eliminar esta misión? El XP ya ganado no se quitará.'))return;data.missions=data.missions.filter(m=>m.id!==id);save()}
+function closeModal(){document.getElementById('modalBack').classList.remove('show')}
+function saveProfile(){data.profile.name=document.getElementById('nameInput').value.trim()||'Aventurero';data.profile.klass=document.getElementById('classInput').value;data.profile.avatar=document.getElementById('avatarInput').value;save();alert('Personaje guardado.')}
+function fillProfile(){document.getElementById('nameInput').value=data.profile.name;document.getElementById('classInput').value=data.profile.klass;document.getElementById('avatarInput').value=data.profile.avatar}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='skill-tree-copia.json';a.click();URL.revokeObjectURL(url)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let incoming=JSON.parse(r.result);if(!incoming.profile||!Array.isArray(incoming.missions))throw Error();data={...structuredClone(DEFAULT),...incoming};save();fillProfile();alert('Copia importada correctamente.')}catch(err){alert('El archivo no parece una copia válida de SKILL TREE.')}};r.readAsText(f)}
+function resetAll(){if(!confirm('¿Seguro? Se borrará todo tu progreso. Exporta una copia antes si quieres conservarlo.'))return;localStorage.removeItem('skillTreeSave');data=structuredClone(DEFAULT);save();fillProfile()}
+fillProfile();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

@@ -1,0 +1,28 @@
+SKILL TREE — Primera versión funcional
+
+Contenido:
+- index.html: aplicación completa.
+- manifest.webmanifest: configuración para instalar como PWA.
+- sw.js: caché básica para uso sin conexión tras la primera carga.
+
+Cómo usar:
+1. Publica los tres archivos en un alojamiento HTTPS estático.
+2. Abre la URL en Safari en tu iPhone.
+3. Pulsa Compartir > Añadir a pantalla de inicio.
+4. Abre SKILL TREE desde el icono.
+
+Funciones:
+- Personaje personalizable (nombre, clase y avatar).
+- XP global y niveles.
+- Siete árboles con desbloqueo progresivo por nivel.
+- Misiones únicas, diarias y semanales.
+- XP por completar misiones, con bloqueo de doble recompensa en el mismo período.
+- Logros básicos.
+- Guardado local en el navegador.
+- Exportación e importación JSON.
+
+Importante:
+- Los datos se guardan en el almacenamiento local del navegador/dispositivo.
+- No hay sincronización entre dispositivos ni copia automática en la nube.
+- Exporta copias periódicamente desde Perfil.
+- Es una PWA, no una app nativa publicada en App Store.

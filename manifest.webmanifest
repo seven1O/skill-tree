@@ -1,0 +1,9 @@
+{
+  "name": "SKILL TREE",
+  "short_name": "SKILL TREE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080b0a",
+  "theme_color": "#080b0a",
+  "description": "Tu desarrollo personal como un RPG"
+}
